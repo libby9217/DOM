@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>장바구니 요소 생성</title>
+    <style>
+        *{margin: 0; padding: 0;}
+        h1{
+            padding: 2rem 0;
+        }
+        ul{
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+        }
+        h2{
+            padding: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>쇼핑몰 장바구니</h1>
+    <ul>
+        <li>상품A</li>
+        <li data-price="10000">(￦10000)</li>
+        <li><button class="add">장바구니 추가</button></li>
+    </ul>
+    <h2 class="cart">장바구니</h2>
+    <h2>총 가격:</h2>
+    <script>
+        const addBtn = document.querySelector(".add");
+        const cartElem = document.querySelector(".cart");
+        addBtn.onclick = ()=>{
+            const product = document.querySelector("ul").cloneNode(true);
+            const btn = product.querySelector(".add");
+            btn.textContent = "삭제";
+            btn.classList.remove("add");
+            btn.classList.add("del");
+            cartElem.after(product);
+            const delBtn = document.querySelector(".del");
+            delBtn.onclick = ()=>{
+                const ulElem = document.querySelector("ul");
+                console.log(ulElem);
+                ulElem.remove();
+            }
+        }
+        
+    </script>
+</body>
+</html>

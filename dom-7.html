@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class list 활용</title>
+    <style>
+        *{margin: 0; padding: 0;}
+        a{
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        ul{list-style: none;}
+        nav{
+            width: 200px;
+            height: 100vh;
+            background-color: #ddd;
+            position: fixed;
+            top: 0;
+            left: -200px;
+            transition: 0.5s;
+            ul{
+                text-align: center;
+                li{
+                    margin: 0.5rem, 0;
+                }
+            }
+        }
+        .menu-btn{
+            position: fixed;
+            top: 0;
+            left: 0;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .open > .menu-btn{
+            left: 200px;
+        }
+        .open > nav{
+            left: 0;
+        }
+        main{
+            text-align: right;
+            padding: 1rem;
+            height: 100vh;
+            box-sizing: border-box;
+            background-color: #eee;
+        }
+        main.dark{
+            background-color: #222;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <main>라이트모드</main>
+    <button class="menu-btn">메뉴</button>
+    <nav>
+        <ul>
+            <li><a href="#">모드변경</a></li>
+            <li><a href="#">ABOUT</a></li>
+            <li><a href="#">DOCS</a></li>
+        </ul>
+    </nav>
+    <script>
+        //버튼을 클릭 했을 때 body에 class 추가/삭제: toggle
+        const btnElem = document.querySelector(".menu-btn");
+        btnElem.onclick = ()=>{
+            document.body.classList.toggle("open");
+        }
+        /**
+         * 메뉴 중 모드변경 메뉴를 클릭하면
+         * dark모드로 변경하고
+         * "다크모드"로 텍스틀르 변경함.
+        */
+        const modeElem = document.querySelector("nav>ul>li:nth-child(1)>a");
+        modeElem.onclick = ()=>{
+            const mainElem = document.querySelector("main");
+            console.log(mainElem);
+            mainElem.classList.toggle("dark");
+            if(mainElem.textContent === "라이트모드"){
+                mainElem.textContent = "다크모드";
+            } else {
+                mainElem.textContent = "라이트모드";
+            }
+        }
+    </script>
+</body>
+</html>
